@@ -21,6 +21,10 @@
   <a href="#-部署到-cloudflare-pages">Cloudflare Pages 部署</a>
 </p>
 
+<p>
+  🌐 <strong>在线预览生成器</strong>：<a href="https://assets.shalr.asia">https://assets.shalr.asia</a>
+</p>
+
 </div>
 
 ---
@@ -159,9 +163,9 @@
 
 ## 🛠️ 本地使用与预览台
 
-### 离线可视化预览台
+### 在线与离线可视化预览台
 
-直接双击打开 [`preview/index.html`](./preview/index.html)（无需本地服务器与网络环境）：
+直接访问在线预览生成器 [https://assets.shalr.asia](https://assets.shalr.asia)，或本地双击打开 [`preview/index.html`](./preview/index.html)（无需本地服务器与网络环境）：
 
 - 实时修改 `label`、`value` 与 `scale`，即时查看自适应宽度与排版效果
 - 一键切换 16 种预设主色或通过取色器输入自定义 HEX，实时查看派生色值与 WCAG 对比度
