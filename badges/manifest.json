@@ -1,0 +1,436 @@
+{
+  "generatedAt": "2026-12-07T11:11:28.064Z",
+  "baseUrl": "https://assets.shalr.asia/badges",
+  "colors": [
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "hex": "#967BB6"
+    },
+    {
+      "id": "lilac",
+      "name": "Lilac",
+      "hex": "#B39DDB"
+    },
+    {
+      "id": "berry",
+      "name": "Berry",
+      "hex": "#C77D9D"
+    },
+    {
+      "id": "coral",
+      "name": "Coral",
+      "hex": "#D99090"
+    },
+    {
+      "id": "peach",
+      "name": "Peach",
+      "hex": "#D99D78"
+    },
+    {
+      "id": "amber",
+      "name": "Amber",
+      "hex": "#C5A05C"
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "hex": "#C8B878"
+    },
+    {
+      "id": "olive",
+      "name": "Olive",
+      "hex": "#9BA66D"
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "hex": "#65AA91"
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "hex": "#548673"
+    },
+    {
+      "id": "teal",
+      "name": "Teal",
+      "hex": "#62A6AB"
+    },
+    {
+      "id": "sky",
+      "name": "Sky",
+      "hex": "#649FBC"
+    },
+    {
+      "id": "mist",
+      "name": "Mist",
+      "hex": "#8097B8"
+    },
+    {
+      "id": "indigo",
+      "name": "Indigo",
+      "hex": "#777FB5"
+    },
+    {
+      "id": "latte",
+      "name": "Latte",
+      "hex": "#AB9180"
+    },
+    {
+      "id": "gray",
+      "name": "Gray",
+      "hex": "#92939F"
+    }
+  ],
+  "badges": [
+    {
+      "slug": "mit",
+      "file": "mit.svg",
+      "url": "https://assets.shalr.asia/badges/mit.svg",
+      "category": "LICENSE",
+      "label": "LICENSE",
+      "value": "MIT",
+      "color": "lavender",
+      "width": 123.6,
+      "height": 48,
+      "bytes": 2287
+    },
+    {
+      "slug": "apache-2.0",
+      "file": "apache-2.0.svg",
+      "url": "https://assets.shalr.asia/badges/apache-2.0.svg",
+      "category": "LICENSE",
+      "label": "LICENSE",
+      "value": "Apache 2.0",
+      "color": "lilac",
+      "width": 181.7,
+      "height": 48,
+      "bytes": 2332
+    },
+    {
+      "slug": "gpl-3.0",
+      "file": "gpl-3.0.svg",
+      "url": "https://assets.shalr.asia/badges/gpl-3.0.svg",
+      "category": "LICENSE",
+      "label": "LICENSE",
+      "value": "GPL 3.0",
+      "color": "indigo",
+      "width": 148.2,
+      "height": 48,
+      "bytes": 2323
+    },
+    {
+      "slug": "bsd",
+      "file": "bsd.svg",
+      "url": "https://assets.shalr.asia/badges/bsd.svg",
+      "category": "LICENSE",
+      "label": "LICENSE",
+      "value": "BSD",
+      "color": "mist",
+      "width": 123.6,
+      "height": 48,
+      "bytes": 2287
+    },
+    {
+      "slug": "agpl",
+      "file": "agpl.svg",
+      "url": "https://assets.shalr.asia/badges/agpl.svg",
+      "category": "LICENSE",
+      "label": "LICENSE",
+      "value": "AGPL",
+      "color": "berry",
+      "width": 129.3,
+      "height": 48,
+      "bytes": 2290
+    },
+    {
+      "slug": "stable",
+      "file": "stable.svg",
+      "url": "https://assets.shalr.asia/badges/stable.svg",
+      "category": "STATUS",
+      "label": "STATUS",
+      "value": "Stable",
+      "color": "mint",
+      "width": 132.5,
+      "height": 48,
+      "bytes": 2293
+    },
+    {
+      "slug": "beta",
+      "file": "beta.svg",
+      "url": "https://assets.shalr.asia/badges/beta.svg",
+      "category": "STATUS",
+      "label": "STATUS",
+      "value": "Beta",
+      "color": "amber",
+      "width": 122.9,
+      "height": 48,
+      "bytes": 2287
+    },
+    {
+      "slug": "alpha",
+      "file": "alpha.svg",
+      "url": "https://assets.shalr.asia/badges/alpha.svg",
+      "category": "STATUS",
+      "label": "STATUS",
+      "value": "Alpha",
+      "color": "coral",
+      "width": 129.3,
+      "height": 48,
+      "bytes": 2290
+    },
+    {
+      "slug": "preview",
+      "file": "preview.svg",
+      "url": "https://assets.shalr.asia/badges/preview.svg",
+      "category": "STATUS",
+      "label": "STATUS",
+      "value": "Preview",
+      "color": "lilac",
+      "width": 149.5,
+      "height": 48,
+      "bytes": 2320
+    },
+    {
+      "slug": "archived",
+      "file": "archived.svg",
+      "url": "https://assets.shalr.asia/badges/archived.svg",
+      "category": "STATUS",
+      "label": "STATUS",
+      "value": "Archived",
+      "color": "gray",
+      "width": 160,
+      "height": 48,
+      "bytes": 2321
+    },
+    {
+      "slug": "wip",
+      "file": "wip.svg",
+      "url": "https://assets.shalr.asia/badges/wip.svg",
+      "category": "STATUS",
+      "label": "STATUS",
+      "value": "WIP",
+      "color": "peach",
+      "width": 122.9,
+      "height": 48,
+      "bytes": 2284
+    },
+    {
+      "slug": "javascript",
+      "file": "javascript.svg",
+      "url": "https://assets.shalr.asia/badges/javascript.svg",
+      "category": "LANGUAGE",
+      "label": "LANGUAGE",
+      "value": "JavaScript",
+      "color": "cream",
+      "width": 177,
+      "height": 48,
+      "bytes": 2333
+    },
+    {
+      "slug": "typescript",
+      "file": "typescript.svg",
+      "url": "https://assets.shalr.asia/badges/typescript.svg",
+      "category": "LANGUAGE",
+      "label": "LANGUAGE",
+      "value": "TypeScript",
+      "color": "sky",
+      "width": 178.1,
+      "height": 48,
+      "bytes": 2335
+    },
+    {
+      "slug": "python",
+      "file": "python.svg",
+      "url": "https://assets.shalr.asia/badges/python.svg",
+      "category": "LANGUAGE",
+      "label": "LANGUAGE",
+      "value": "Python",
+      "color": "teal",
+      "width": 140.6,
+      "height": 48,
+      "bytes": 2299
+    },
+    {
+      "slug": "swift",
+      "file": "swift.svg",
+      "url": "https://assets.shalr.asia/badges/swift.svg",
+      "category": "LANGUAGE",
+      "label": "LANGUAGE",
+      "value": "Swift",
+      "color": "peach",
+      "width": 134.5,
+      "height": 48,
+      "bytes": 2296
+    },
+    {
+      "slug": "c",
+      "file": "c.svg",
+      "url": "https://assets.shalr.asia/badges/c.svg",
+      "category": "LANGUAGE",
+      "label": "LANGUAGE",
+      "value": "C",
+      "color": "mist",
+      "width": 134.5,
+      "height": 48,
+      "bytes": 2284
+    },
+    {
+      "slug": "cpp",
+      "file": "cpp.svg",
+      "url": "https://assets.shalr.asia/badges/cpp.svg",
+      "category": "LANGUAGE",
+      "label": "LANGUAGE",
+      "value": "C++",
+      "color": "indigo",
+      "width": 134.5,
+      "height": 48,
+      "bytes": 2290
+    },
+    {
+      "slug": "rust",
+      "file": "rust.svg",
+      "url": "https://assets.shalr.asia/badges/rust.svg",
+      "category": "LANGUAGE",
+      "label": "LANGUAGE",
+      "value": "Rust",
+      "color": "latte",
+      "width": 134.5,
+      "height": 48,
+      "bytes": 2293
+    },
+    {
+      "slug": "go",
+      "file": "go.svg",
+      "url": "https://assets.shalr.asia/badges/go.svg",
+      "category": "LANGUAGE",
+      "label": "LANGUAGE",
+      "value": "Go",
+      "color": "teal",
+      "width": 134.5,
+      "height": 48,
+      "bytes": 2287
+    },
+    {
+      "slug": "react",
+      "file": "react.svg",
+      "url": "https://assets.shalr.asia/badges/react.svg",
+      "category": "FRAMEWORK",
+      "label": "FRAMEWORK",
+      "value": "React",
+      "color": "sky",
+      "width": 145,
+      "height": 48,
+      "bytes": 2294
+    },
+    {
+      "slug": "vue",
+      "file": "vue.svg",
+      "url": "https://assets.shalr.asia/badges/vue.svg",
+      "category": "FRAMEWORK",
+      "label": "FRAMEWORK",
+      "value": "Vue",
+      "color": "mint",
+      "width": 145,
+      "height": 48,
+      "bytes": 2288
+    },
+    {
+      "slug": "swiftui",
+      "file": "swiftui.svg",
+      "url": "https://assets.shalr.asia/badges/swiftui.svg",
+      "category": "FRAMEWORK",
+      "label": "FRAMEWORK",
+      "value": "SwiftUI",
+      "color": "indigo",
+      "width": 145.7,
+      "height": 48,
+      "bytes": 2300
+    },
+    {
+      "slug": "nextjs",
+      "file": "nextjs.svg",
+      "url": "https://assets.shalr.asia/badges/nextjs.svg",
+      "category": "FRAMEWORK",
+      "label": "FRAMEWORK",
+      "value": "Next.js",
+      "color": "gray",
+      "width": 145,
+      "height": 48,
+      "bytes": 2300
+    },
+    {
+      "slug": "macos",
+      "file": "macos.svg",
+      "url": "https://assets.shalr.asia/badges/macos.svg",
+      "category": "PLATFORM",
+      "label": "PLATFORM",
+      "value": "macOS",
+      "color": "gray",
+      "width": 142.2,
+      "height": 48,
+      "bytes": 2296
+    },
+    {
+      "slug": "windows",
+      "file": "windows.svg",
+      "url": "https://assets.shalr.asia/badges/windows.svg",
+      "category": "PLATFORM",
+      "label": "PLATFORM",
+      "value": "Windows",
+      "color": "sky",
+      "width": 162.2,
+      "height": 48,
+      "bytes": 2323
+    },
+    {
+      "slug": "linux",
+      "file": "linux.svg",
+      "url": "https://assets.shalr.asia/badges/linux.svg",
+      "category": "PLATFORM",
+      "label": "PLATFORM",
+      "value": "Linux",
+      "color": "olive",
+      "width": 132.7,
+      "height": 48,
+      "bytes": 2296
+    },
+    {
+      "slug": "android",
+      "file": "android.svg",
+      "url": "https://assets.shalr.asia/badges/android.svg",
+      "category": "PLATFORM",
+      "label": "PLATFORM",
+      "value": "Android",
+      "color": "forest",
+      "width": 150.1,
+      "height": 48,
+      "bytes": 2323
+    },
+    {
+      "slug": "ios",
+      "file": "ios.svg",
+      "url": "https://assets.shalr.asia/badges/ios.svg",
+      "category": "PLATFORM",
+      "label": "PLATFORM",
+      "value": "iOS",
+      "color": "mist",
+      "width": 132.7,
+      "height": 48,
+      "bytes": 2290
+    },
+    {
+      "slug": "version-1.0.0",
+      "file": "version-1.0.0.svg",
+      "url": "https://assets.shalr.asia/badges/version-1.0.0.svg",
+      "category": "VERSION",
+      "label": "VERSION",
+      "value": "v1.0.0",
+      "color": "lavender",
+      "width": 129.3,
+      "height": 48,
+      "bytes": 2296
+    }
+  ]
+}

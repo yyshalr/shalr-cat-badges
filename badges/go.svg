@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="134.5" height="48" viewBox="0 0 424.976 151.614" role="img" aria-label="LANGUAGE: Go">
+  <title>LANGUAGE: Go</title>
+  <defs>
+    <clipPath id="cb-o5bhag">
+      <path d="M.75,86.807q0-31.058,19.411-44.646L33.749,7.22q3.882-9.705,13.588,1.942l27.176,29.117q31.058-7.765,60.175-1.942L157.982,3.338q7.764-7.764,13.588,7.765l15.529,27.176h174.979q58.234,0,62.116,50.469q1.941,54.352-54.352,62.116H64.807Q.75,150.864,.75,86.807Z"/>
+    </clipPath>
+  </defs>
+  <path d="M.75,86.807q0-31.058,19.411-44.646L33.749,7.22q3.882-9.705,13.588,1.942l27.176,29.117q31.058-7.765,60.175-1.942L157.982,3.338q7.764-7.764,13.588,7.765l15.529,27.176h174.979q58.234,0,62.116,50.469q1.941,54.352-54.352,62.116H64.807Q.75,150.864,.75,86.807Z" fill="#F5F8F8"/>
+  <path d="M-8,100.3L4.632,108.159q62.116,38.823,155.291,19.412c82.823,-20.706,232.552,-26.53,328.317,-17.471V162H-8Z" fill="#62A6AB" fill-opacity="0.24" clip-path="url(#cb-o5bhag)"/>
+  <path d="M.75,86.807q0-31.058,19.411-44.646L33.749,7.22q3.882-9.705,13.588,1.942l27.176,29.117q31.058-7.765,60.175-1.942L157.982,3.338q7.764-7.764,13.588,7.765l15.529,27.176h174.979q58.234,0,62.116,50.469q1.941,54.352-54.352,62.116H64.807Q.75,150.864,.75,86.807Z" fill="none" stroke="#62A6AB" stroke-width="1.5"/>
+  <path d="M134.688,36.337L157.982,3.338q7.764-7.764,13.588,7.765l15.529,27.176-13.588,21.352L134.688,36.337Z" fill="#62A6AB"/>
+  <ellipse cx="51.219" cy="77.101" rx="5.435" ry="8.347" fill="#405759"/>
+  <ellipse cx="93.924" cy="77.101" rx="5.435" ry="8.347" fill="#405759"/>
+  <path d="M62.866,92.63q9.706,7.765,19.412,0" fill="none" stroke="#405759" stroke-linecap="round" stroke-width="1.6"/>
+  <path d="M121.1,84.866l3.882,9.705,9.706,3.883-9.706,3.882-3.882,9.706-3.882-9.706-9.706-3.882,9.706-3.883L121.1,84.866Z" fill="#62A6AB"/>
+  <text x="282.488" y="77.1" text-anchor="middle" fill="#3B5254" font-family="Helvetica, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="31.15" font-weight="400">LANGUAGE</text>
+  <text x="282.488" y="134.8" text-anchor="middle" fill="#3B5254" font-family="Helvetica, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="66.59" font-weight="700">Go</text>
+</svg>

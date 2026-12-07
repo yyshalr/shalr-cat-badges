@@ -1,0 +1,30 @@
+{
+  "name": "shalr-cat-badges",
+  "version": "1.0.0",
+  "description": "奇思妙想实验室 · 可参数化、自适应宽度的纯 SVG 猫猫徽章生成器",
+  "type": "module",
+  "license": "MIT",
+  "author": "shalr_jrsh",
+  "homepage": "https://assets.shalr.asia/badges/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yyshalr/shalr-cat-badges.git"
+  },
+  "keywords": [
+    "svg",
+    "badge",
+    "badges",
+    "readme",
+    "cat",
+    "cloudflare-pages",
+    "shalr"
+  ],
+  "scripts": {
+    "build": "node src/cli.mjs build",
+    "badge": "node src/cli.mjs generate",
+    "test": "node tests/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奇思妙想实验室 · 猫猫徽章预览台</title>
+  <style>
+    :root {
+      --bg: #f8f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f2f0f7;
+      --border: #e4dfee;
+      --text: #3b3248;
+      --text-muted: #766c85;
+      --accent: #967bb6;
+      --accent-soft: rgba(150, 123, 182, 0.14);
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(59, 50, 72, 0.06);
+      --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .top-badge-preview {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: var(--font);
+      color: var(--text);
+      background: #fcfbfd;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: #ffffff;
+    }
+
+    .hex-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="color"] {
+      width: 44px;
+      height: 38px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .scale-row {
+      display: grid;
+      grid-template-columns: 1fr 68px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 4px;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 11px;
+      color: var(--text);
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+
+    .swatch:hover {
+      transform: translateY(-1px);
+      background: #ebe6f4;
+    }
+
+    .swatch.active {
+      border-color: var(--text);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(59, 50, 72, 0.12);
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch-name {
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    /* Stage */
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bg-switcher {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .bg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .bg-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .stage {
+      min-height: 196px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      overflow-x: auto;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .stage.bg-light {
+      background: #ffffff;
+      border-color: #d0d7de;
+    }
+
+    .stage.bg-dark {
+      background: #0d1117;
+      border-color: #30363d;
+    }
+
+    .stage.bg-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #eeeaf4 25%, transparent 25%),
+        linear-gradient(-45deg, #eeeaf4 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eeeaf4 75%),
+        linear-gradient(-45deg, transparent 75%, #eeeaf4 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+
+    #previewMount {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    #previewMount svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-family: var(--mono);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .warning-box {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #fff6e8;
+      border: 1px solid #efd5a8;
+      color: #7c5618;
+      font-size: 12px;
+      display: none;
+    }
+
+    /* Actions & Code */
+    .code-panel {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .code-box {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: #f5f3f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      word-break: break-all;
+      color: #362c45;
+      margin-bottom: 12px;
+      user-select: all;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      background: #4e4260;
+    }
+
+    /* README Row Simulation */
+    .readme-sim {
+      margin-top: 20px;
+    }
+
+    .readme-box {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .readme-box.bg-light {
+      background: #ffffff;
+      color: #1f2328;
+      border-color: #d0d7de;
+    }
+
+    .readme-box.bg-dark {
+      background: #0d1117;
+      color: #e6edf3;
+      border-color: #30363d;
+    }
+
+    .readme-box.bg-grid {
+      background: #ffffff;
+      color: #1f2328;
+      border-color: #d0d7de;
+    }
+
+    .readme-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Presets Gallery */
+    .gallery-section {
+      margin-top: 24px;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .gallery-grid.bg-light {
+      background: #ffffff;
+      border-color: #d0d7de;
+    }
+
+    .gallery-grid.bg-dark {
+      background: #0d1117;
+      border-color: #30363d;
+    }
+
+    .gallery-grid.bg-grid {
+      background: #faf9fc;
+    }
+
+    .preset-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px 8px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .gallery-grid.bg-light .preset-item:hover,
+    .gallery-grid.bg-grid .preset-item:hover {
+      background: rgba(150, 123, 182, 0.08);
+      border-color: rgba(150, 123, 182, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .gallery-grid.bg-dark .preset-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .preset-slug {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .gallery-grid.bg-dark .preset-slug {
+      color: #8b949e;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2f263b;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>奇思妙想实验室 · 猫猫徽章预览台</h1>
+          <p>纯 SVG 矢量生成 · 自适应宽度 · 16 种低饱和预设色 + 自定义 HEX · 零外部依赖</p>
+        </div>
+      </div>
+      <div class="top-badge-preview" id="headerBadge"></div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Controls -->
+      <section class="card" aria-label="徽章参数设置">
+        <h2 class="card-title">参数配置</h2>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="labelInput">上方标题（label）</label>
+            <span class="hint" id="labelCount">0 / 48</span>
+          </div>
+          <input id="labelInput" type="text" value="FRAMEWORK" maxlength="48" placeholder="例如 LICENSE / STATUS / VERSION">
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="valueInput">主要内容（value）</label>
+            <span class="hint" id="valueCount">0 / 80</span>
+          </div>
+          <input id="valueInput" type="text" value="React 19" maxlength="80" placeholder="例如 MIT / Stable / v1.0.0 / 猫猫">
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="scaleRange">等比例缩放（scale）</label>
+            <span class="hint" id="scaleLabel">1.0×</span>
+          </div>
+          <div class="scale-row">
+            <input id="scaleRange" type="range" min="0.5" max="2.5" step="0.1" value="1">
+            <input id="scaleInput" type="number" min="0.25" max="4" step="0.1" value="1">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="hexInput">自定义 HEX 色值</label>
+            <span class="hint" id="colorStatus">预设：Sky</span>
+          </div>
+          <div class="hex-row">
+            <input id="colorPicker" type="color" value="#649FBC" aria-label="选择自定义颜色">
+            <input id="hexInput" type="text" value="#649FBC" maxlength="7" placeholder="#649FBC">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label>16 种预设主色</label>
+            <span class="hint">点击切换</span>
+          </div>
+          <div class="swatches" id="swatchGrid"></div>
+        </div>
+      </section>
+
+      <!-- Right Preview -->
+      <section class="card" aria-label="实时预览与导出">
+        <div class="stage-header">
+          <h2 class="card-title" style="margin:0;">实时预览</h2>
+          <div class="bg-switcher" role="group" aria-label="预览背景切换">
+            <button type="button" class="bg-btn active" data-bg="bg-light">GitHub 浅色</button>
+            <button type="button" class="bg-btn" data-bg="bg-dark">GitHub 深色</button>
+            <button type="button" class="bg-btn" data-bg="bg-grid">透明棋盘</button>
+          </div>
+        </div>
+
+        <div class="stage bg-light" id="stage">
+          <div id="previewMount"></div>
+        </div>
+
+        <div class="meta-strip" id="metaStrip"></div>
+        <div class="warning-box" id="warningBox"></div>
+
+        <div class="code-panel">
+          <div class="code-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-mode="dynamic">动态 Markdown 引用</button>
+            <button type="button" class="tab-btn" data-mode="static" id="staticTabBtn">静态 Markdown 引用</button>
+            <button type="button" class="tab-btn" data-mode="html">HTML &lt;img&gt; 引用</button>
+          </div>
+          <div class="code-box" id="codeBox"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="copyCodeBtn">复制引用代码</button>
+            <button type="button" class="btn" id="copySvgBtn">复制 SVG 源码</button>
+            <button type="button" class="btn" id="downloadSvgBtn">导出 SVG 文件</button>
+            <button type="button" class="btn" id="resetBtn">重置示例</button>
+          </div>
+        </div>
+
+        <div class="readme-sim">
+          <h3 class="card-title" style="margin-bottom:8px;">GitHub README 并排排版模拟</h3>
+          <div class="readme-box bg-light" id="readmeBox">
+            <div style="font-size:15px;font-weight:700;">shalr-lab / awesome-project</div>
+            <div class="readme-badges" id="readmeRow"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Preset Gallery -->
+    <section class="card gallery-section" aria-label="预设徽章库">
+      <div class="stage-header">
+        <h2 class="card-title" style="margin:0;">预设静态徽章一览（点击载入编辑器）</h2>
+        <span class="hint">全部 29 枚静态预设均由同一核心生成器产出</span>
+      </div>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="gallery-grid bg-light" id="galleryGrid"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/*__CAT_BADGES_CORE__*/
+  </script>
+
+  <script>
+    (function () {
+      const { PRESET_COLORS, PRESET_BADGES, generateBadgeWithMeta, resolveColorInput } = window.CatBadges;
+      const BASE_URL = 'https://assets.shalr.asia/badges';
+
+      const state = {
+        label: 'FRAMEWORK',
+        value: 'React 19',
+        color: 'sky',
+        scale: 1,
+        bg: 'bg-light',
+        codeMode: 'dynamic',
+        category: 'ALL',
+        lastSvg: '',
+        lastMeta: null
+      };
+
+      const el = {
+        headerBadge: document.getElementById('headerBadge'),
+        labelInput: document.getElementById('labelInput'),
+        valueInput: document.getElementById('valueInput'),
+        labelCount: document.getElementById('labelCount'),
+        valueCount: document.getElementById('valueCount'),
+        scaleRange: document.getElementById('scaleRange'),
+        scaleInput: document.getElementById('scaleInput'),
+        scaleLabel: document.getElementById('scaleLabel'),
+        colorPicker: document.getElementById('colorPicker'),
+        hexInput: document.getElementById('hexInput'),
+        colorStatus: document.getElementById('colorStatus'),
+        swatchGrid: document.getElementById('swatchGrid'),
+        stage: document.getElementById('stage'),
+        previewMount: document.getElementById('previewMount'),
+        metaStrip: document.getElementById('metaStrip'),
+        warningBox: document.getElementById('warningBox'),
+        codeBox: document.getElementById('codeBox'),
+        staticTabBtn: document.getElementById('staticTabBtn'),
+        copyCodeBtn: document.getElementById('copyCodeBtn'),
+        copySvgBtn: document.getElementById('copySvgBtn'),
+        downloadSvgBtn: document.getElementById('downloadSvgBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        readmeBox: document.getElementById('readmeBox'),
+        readmeRow: document.getElementById('readmeRow'),
+        categoryTabs: document.getElementById('categoryTabs'),
+        galleryGrid: document.getElementById('galleryGrid'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2000);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`已复制${label}`);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`已复制${label}`);
+        }
+      }
+
+      function findMatchingPreset() {
+        return PRESET_BADGES.find(
+          (p) =>
+            p.label === state.label &&
+            p.value === state.value &&
+            p.color === (state.lastMeta?.palette?.preset || '') &&
+            Number(state.scale) === 1
+        );
+      }
+
+      function buildSnippet() {
+        const alt = (state.value || state.label || 'badge').replace(/[\[\]]/g, '');
+        const matched = findMatchingPreset();
+        const colorParam = state.lastMeta.palette.preset || state.lastMeta.palette.input.replace('#', '');
+        const qs = new URLSearchParams();
+        if (state.label) qs.set('label', state.label);
+        if (state.value) qs.set('value', state.value);
+        qs.set('color', colorParam);
+        if (Number(state.scale) !== 1) qs.set('scale', String(state.scale));
+
+        const dynamicUrl = `${BASE_URL}/badge.svg?${qs.toString().replace(/\+/g, '%20')}`;
+        const staticSlug = matched ? matched.slug : slugify(state.value || state.label || 'badge');
+        const staticUrl = `${BASE_URL}/${staticSlug}.svg`;
+
+        if (state.codeMode === 'static') {
+          return `![${alt}](${staticUrl})`;
+        }
+        if (state.codeMode === 'html') {
+          const url = matched ? staticUrl : dynamicUrl;
+          return `<img src="${url}" alt="${alt}" height="${state.lastMeta.renderHeight}">`;
+        }
+        return `![${alt}](${dynamicUrl})`;
+      }
+
+      function slugify(str) {
+        return String(str)
+          .toLowerCase()
+          .replace(/\+\+/g, 'pp')
+          .replace(/[^a-z0-9.\u4e00-\u9fa5]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'cat-badge';
+      }
+
+      function renderSwatches() {
+        el.swatchGrid.innerHTML = '';
+        for (const c of PRESET_COLORS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch';
+          btn.dataset.colorId = c.id;
+          btn.title = `${c.name} (${c.hex})`;
+          btn.innerHTML = `<span class="swatch-dot" style="background:${c.hex}"></span><span class="swatch-name">${c.name}</span>`;
+          btn.addEventListener('click', () => {
+            state.color = c.id;
+            el.hexInput.value = c.hex;
+            el.colorPicker.value = c.hex;
+            render();
+          });
+          el.swatchGrid.appendChild(btn);
+        }
+      }
+
+      function renderGallery() {
+        const categories = ['ALL', 'LICENSE', 'STATUS', 'LANGUAGE', 'FRAMEWORK', 'PLATFORM', 'VERSION'];
+        el.categoryTabs.innerHTML = '';
+        for (const cat of categories) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-btn' + (state.category === cat ? ' active' : '');
+          btn.textContent = cat === 'ALL' ? `全部 (${PRESET_BADGES.length})` : cat;
+          btn.addEventListener('click', () => {
+            state.category = cat;
+            renderGallery();
+          });
+          el.categoryTabs.appendChild(btn);
+        }
+
+        const list = state.category === 'ALL'
+          ? PRESET_BADGES
+          : PRESET_BADGES.filter((b) => b.category === state.category);
+
+        el.galleryGrid.innerHTML = '';
+        for (const item of list) {
+          const { svg } = generateBadgeWithMeta({
+            label: item.label,
+            value: item.value,
+            color: item.color,
+            scale: 0.9
+          });
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'preset-item';
+          card.title = `点击载入：${item.label} / ${item.value} (${item.color})`;
+          card.innerHTML = `${svg}<span class="preset-slug">${item.slug}.svg</span>`;
+          card.addEventListener('click', () => {
+            state.label = item.label;
+            state.value = item.value;
+            state.color = item.color;
+            state.scale = 1;
+            const resolved = resolveColorInput(item.color);
+            el.labelInput.value = item.label;
+            el.valueInput.value = item.value;
+            el.scaleRange.value = '1';
+            el.scaleInput.value = '1';
+            el.hexInput.value = resolved.hex;
+            el.colorPicker.value = resolved.hex;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`已载入预设：${item.value}`);
+          });
+          el.galleryGrid.appendChild(card);
+        }
+      }
+
+      function render() {
+        const res = generateBadgeWithMeta({
+          label: state.label,
+          value: state.value,
+          color: state.color,
+          scale: state.scale
+        });
+        state.lastSvg = res.svg;
+        state.lastMeta = res.meta;
+
+        const { palette } = res.meta;
+
+        // 实时挂载 SVG
+        el.previewMount.innerHTML = res.svg;
+
+        // 字符计数与缩放显示
+        el.labelCount.textContent = `${Array.from(state.label).length} / 48`;
+        el.valueCount.textContent = `${Array.from(state.value).length} / 80`;
+        el.scaleLabel.textContent = `${Number(res.meta.scale).toFixed(2).replace(/\.?0+$/, '')}×`;
+
+        // 颜色状态与高亮
+        if (palette.preset) {
+          const presetObj = PRESET_COLORS.find((c) => c.id === palette.preset);
+          el.colorStatus.textContent = `预设：${presetObj ? presetObj.name : palette.preset}`;
+        } else if (palette.valid) {
+          el.colorStatus.textContent = `自定义 HEX：${palette.input}`;
+        } else {
+          el.colorStatus.textContent = '无效色值，已回退 Lavender';
+        }
+
+        document.querySelectorAll('.swatch').forEach((node) => {
+          node.classList.toggle('active', node.dataset.colorId === palette.preset);
+        });
+
+        // 元数据条
+        const bytes = new TextEncoder().encode(res.svg).length;
+        el.metaStrip.innerHTML = [
+          `<span class="pill">尺寸 ${res.meta.renderWidth}×${res.meta.renderHeight}px</span>`,
+          `<span class="pill">体积 ${(bytes / 1024).toFixed(2)} KB</span>`,
+          `<span class="pill"><span class="pill-dot" style="background:${palette.accent}"></span>主色 ${palette.accent}</span>`,
+          `<span class="pill"><span class="pill-dot" style="background:${palette.bodyBg}"></span>底色 ${palette.bodyBg}</span>`,
+          `<span class="pill"><span class="pill-dot" style="background:${palette.text}"></span>文字 ${palette.text} (${palette.contrastOnWave}:1)</span>`
+        ].join('');
+
+        // 警告提示
+        if (res.meta.warnings.length > 0) {
+          el.warningBox.style.display = 'block';
+          el.warningBox.textContent = res.meta.warnings.join('；');
+        } else {
+          el.warningBox.style.display = 'none';
+        }
+
+        // 静态 Tab 标签提示
+        const matched = findMatchingPreset();
+        el.staticTabBtn.textContent = matched
+          ? `静态 Markdown（命中 ${matched.slug}.svg）`
+          : '静态 Markdown 模板';
+
+        // 代码框
+        el.codeBox.textContent = buildSnippet();
+
+        // README 多徽章并排模拟
+        const sampleRow = [
+          generateBadgeWithMeta({ label: 'LICENSE', value: 'MIT', color: 'lavender', scale: 0.85 }).svg,
+          generateBadgeWithMeta({ label: 'STATUS', value: 'Stable', color: 'mint', scale: 0.85 }).svg,
+          generateBadgeWithMeta({ label: state.label, value: state.value, color: state.color, scale: 0.85 }).svg,
+          generateBadgeWithMeta({ label: 'VERSION', value: 'v1.0.0', color: 'peach', scale: 0.85 }).svg
+        ];
+        el.readmeRow.innerHTML = sampleRow.join('');
+      }
+
+      // Bindings
+      el.labelInput.addEventListener('input', (e) => {
+        state.label = e.target.value;
+        render();
+      });
+
+      el.valueInput.addEventListener('input', (e) => {
+        state.value = e.target.value;
+        render();
+      });
+
+      el.scaleRange.addEventListener('input', (e) => {
+        state.scale = Number(e.target.value);
+        el.scaleInput.value = String(state.scale);
+        render();
+      });
+
+      el.scaleInput.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        if (Number.isFinite(val)) {
+          state.scale = val;
+          if (val >= 0.5 && val <= 2.5) el.scaleRange.value = String(val);
+          render();
+        }
+      });
+
+      el.colorPicker.addEventListener('input', (e) => {
+        const hex = e.target.value.toUpperCase();
+        state.color = hex;
+        el.hexInput.value = hex;
+        render();
+      });
+
+      el.hexInput.addEventListener('input', (e) => {
+        const raw = e.target.value.trim();
+        state.color = raw;
+        const resolved = resolveColorInput(raw);
+        if (resolved.valid) {
+          el.colorPicker.value = resolved.hex;
+        }
+        render();
+      });
+
+      document.querySelectorAll('.bg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.bg = btn.dataset.bg;
+          document.querySelectorAll('.bg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          el.stage.className = 'stage ' + state.bg;
+          el.readmeBox.className = 'readme-box ' + state.bg;
+          el.galleryGrid.className = 'gallery-grid ' + state.bg;
+        });
+      });
+
+      document.querySelectorAll('.code-tabs .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.codeMode = btn.dataset.mode;
+          document.querySelectorAll('.code-tabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          el.codeBox.textContent = buildSnippet();
+        });
+      });
+
+      el.copyCodeBtn.addEventListener('click', () => copyText(el.codeBox.textContent, '引用代码'));
+      el.copySvgBtn.addEventListener('click', () => copyText(state.lastSvg, ' SVG 源码'));
+
+      el.downloadSvgBtn.addEventListener('click', () => {
+        const filename = slugify(state.value || state.label || 'cat-badge') + '.svg';
+        const blob = new Blob([state.lastSvg + '\n'], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`已导出 ${filename}`);
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        state.label = 'FRAMEWORK';
+        state.value = 'React 19';
+        state.color = 'sky';
+        state.scale = 1;
+        el.labelInput.value = state.label;
+        el.valueInput.value = state.value;
+        el.scaleRange.value = '1';
+        el.scaleInput.value = '1';
+        el.hexInput.value = '#649FBC';
+        el.colorPicker.value = '#649FBC';
+        render();
+        showToast('已重置默认示例');
+      });
+
+      // Init
+      el.headerBadge.innerHTML = generateBadgeWithMeta({
+        label: 'SHALR LAB',
+        value: 'Cat Badges',
+        color: 'lavender',
+        scale: 0.85
+      }).svg;
+
+      renderSwatches();
+      renderGallery();
+      render();
+    })();
+  </script>
+</body>
+</html>

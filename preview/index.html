@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奇思妙想实验室 · 猫猫徽章预览台</title>
+  <style>
+    :root {
+      --bg: #f8f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f2f0f7;
+      --border: #e4dfee;
+      --text: #3b3248;
+      --text-muted: #766c85;
+      --accent: #967bb6;
+      --accent-soft: rgba(150, 123, 182, 0.14);
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(59, 50, 72, 0.06);
+      --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .top-badge-preview {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: var(--font);
+      color: var(--text);
+      background: #fcfbfd;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: #ffffff;
+    }
+
+    .hex-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="color"] {
+      width: 44px;
+      height: 38px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .scale-row {
+      display: grid;
+      grid-template-columns: 1fr 68px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 4px;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 11px;
+      color: var(--text);
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+
+    .swatch:hover {
+      transform: translateY(-1px);
+      background: #ebe6f4;
+    }
+
+    .swatch.active {
+      border-color: var(--text);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(59, 50, 72, 0.12);
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch-name {
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    /* Stage */
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bg-switcher {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .bg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .bg-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .stage {
+      min-height: 196px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      overflow-x: auto;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .stage.bg-light {
+      background: #ffffff;
+      border-color: #d0d7de;
+    }
+
+    .stage.bg-dark {
+      background: #0d1117;
+      border-color: #30363d;
+    }
+
+    .stage.bg-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #eeeaf4 25%, transparent 25%),
+        linear-gradient(-45deg, #eeeaf4 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eeeaf4 75%),
+        linear-gradient(-45deg, transparent 75%, #eeeaf4 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+
+    #previewMount {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    #previewMount svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-family: var(--mono);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .warning-box {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #fff6e8;
+      border: 1px solid #efd5a8;
+      color: #7c5618;
+      font-size: 12px;
+      display: none;
+    }
+
+    /* Actions & Code */
+    .code-panel {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .code-box {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: #f5f3f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      word-break: break-all;
+      color: #362c45;
+      margin-bottom: 12px;
+      user-select: all;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      background: #4e4260;
+    }
+
+    /* README Row Simulation */
+    .readme-sim {
+      margin-top: 20px;
+    }
+
+    .readme-box {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .readme-box.bg-light {
+      background: #ffffff;
+      color: #1f2328;
+      border-color: #d0d7de;
+    }
+
+    .readme-box.bg-dark {
+      background: #0d1117;
+      color: #e6edf3;
+      border-color: #30363d;
+    }
+
+    .readme-box.bg-grid {
+      background: #ffffff;
+      color: #1f2328;
+      border-color: #d0d7de;
+    }
+
+    .readme-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Presets Gallery */
+    .gallery-section {
+      margin-top: 24px;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .gallery-grid.bg-light {
+      background: #ffffff;
+      border-color: #d0d7de;
+    }
+
+    .gallery-grid.bg-dark {
+      background: #0d1117;
+      border-color: #30363d;
+    }
+
+    .gallery-grid.bg-grid {
+      background: #faf9fc;
+    }
+
+    .preset-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px 8px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .gallery-grid.bg-light .preset-item:hover,
+    .gallery-grid.bg-grid .preset-item:hover {
+      background: rgba(150, 123, 182, 0.08);
+      border-color: rgba(150, 123, 182, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .gallery-grid.bg-dark .preset-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .preset-slug {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .gallery-grid.bg-dark .preset-slug {
+      color: #8b949e;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2f263b;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>奇思妙想实验室 · 猫猫徽章预览台</h1>
+          <p>纯 SVG 矢量生成 · 自适应宽度 · 16 种低饱和预设色 + 自定义 HEX · 零外部依赖</p>
+        </div>
+      </div>
+      <div class="top-badge-preview" id="headerBadge"></div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Controls -->
+      <section class="card" aria-label="徽章参数设置">
+        <h2 class="card-title">参数配置</h2>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="labelInput">上方标题（label）</label>
+            <span class="hint" id="labelCount">0 / 48</span>
+          </div>
+          <input id="labelInput" type="text" value="FRAMEWORK" maxlength="48" placeholder="例如 LICENSE / STATUS / VERSION">
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="valueInput">主要内容（value）</label>
+            <span class="hint" id="valueCount">0 / 80</span>
+          </div>
+          <input id="valueInput" type="text" value="React 19" maxlength="80" placeholder="例如 MIT / Stable / v1.0.0 / 猫猫">
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="scaleRange">等比例缩放（scale）</label>
+            <span class="hint" id="scaleLabel">1.0×</span>
+          </div>
+          <div class="scale-row">
+            <input id="scaleRange" type="range" min="0.5" max="2.5" step="0.1" value="1">
+            <input id="scaleInput" type="number" min="0.25" max="4" step="0.1" value="1">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="hexInput">自定义 HEX 色值</label>
+            <span class="hint" id="colorStatus">预设：Sky</span>
+          </div>
+          <div class="hex-row">
+            <input id="colorPicker" type="color" value="#649FBC" aria-label="选择自定义颜色">
+            <input id="hexInput" type="text" value="#649FBC" maxlength="7" placeholder="#649FBC">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label>16 种预设主色</label>
+            <span class="hint">点击切换</span>
+          </div>
+          <div class="swatches" id="swatchGrid"></div>
+        </div>
+      </section>
+
+      <!-- Right Preview -->
+      <section class="card" aria-label="实时预览与导出">
+        <div class="stage-header">
+          <h2 class="card-title" style="margin:0;">实时预览</h2>
+          <div class="bg-switcher" role="group" aria-label="预览背景切换">
+            <button type="button" class="bg-btn active" data-bg="bg-light">GitHub 浅色</button>
+            <button type="button" class="bg-btn" data-bg="bg-dark">GitHub 深色</button>
+            <button type="button" class="bg-btn" data-bg="bg-grid">透明棋盘</button>
+          </div>
+        </div>
+
+        <div class="stage bg-light" id="stage">
+          <div id="previewMount"></div>
+        </div>
+
+        <div class="meta-strip" id="metaStrip"></div>
+        <div class="warning-box" id="warningBox"></div>
+
+        <div class="code-panel">
+          <div class="code-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-mode="dynamic">动态 Markdown 引用</button>
+            <button type="button" class="tab-btn" data-mode="static" id="staticTabBtn">静态 Markdown 引用</button>
+            <button type="button" class="tab-btn" data-mode="html">HTML &lt;img&gt; 引用</button>
+          </div>
+          <div class="code-box" id="codeBox"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="copyCodeBtn">复制引用代码</button>
+            <button type="button" class="btn" id="copySvgBtn">复制 SVG 源码</button>
+            <button type="button" class="btn" id="downloadSvgBtn">导出 SVG 文件</button>
+            <button type="button" class="btn" id="resetBtn">重置示例</button>
+          </div>
+        </div>
+
+        <div class="readme-sim">
+          <h3 class="card-title" style="margin-bottom:8px;">GitHub README 并排排版模拟</h3>
+          <div class="readme-box bg-light" id="readmeBox">
+            <div style="font-size:15px;font-weight:700;">shalr-lab / awesome-project</div>
+            <div class="readme-badges" id="readmeRow"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Preset Gallery -->
+    <section class="card gallery-section" aria-label="预设徽章库">
+      <div class="stage-header">
+        <h2 class="card-title" style="margin:0;">预设静态徽章一览（点击载入编辑器）</h2>
+        <span class="hint">全部 29 枚静态预设均由同一核心生成器产出</span>
+      </div>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="gallery-grid bg-light" id="galleryGrid"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(function (global) {
+
+"use strict";
+
+// --- colors.mjs ---
+/**
+ * 奇思妙想实验室 · 猫猫徽章色彩系统
+ * 16 种低饱和度预设主色 + 统一配色算法（支持任意自定义 HEX）
+ * 零外部依赖，兼容 Node.js / 浏览器 / Cloudflare Pages Functions
+ */
+
+const PRESET_COLORS = Object.freeze([
+  { id: 'lavender', name: 'Lavender', hex: '#967BB6' },
+  { id: 'lilac',    name: 'Lilac',    hex: '#B39DDB' },
+  { id: 'berry',    name: 'Berry',    hex: '#C77D9D' },
+  { id: 'coral',    name: 'Coral',    hex: '#D99090' },
+  { id: 'peach',    name: 'Peach',    hex: '#D99D78' },
+  { id: 'amber',    name: 'Amber',    hex: '#C5A05C' },
+  { id: 'cream',    name: 'Cream',    hex: '#C8B878' },
+  { id: 'olive',    name: 'Olive',    hex: '#9BA66D' },
+  { id: 'mint',     name: 'Mint',     hex: '#65AA91' },
+  { id: 'forest',   name: 'Forest',   hex: '#548673' },
+  { id: 'teal',     name: 'Teal',     hex: '#62A6AB' },
+  { id: 'sky',      name: 'Sky',      hex: '#649FBC' },
+  { id: 'mist',     name: 'Mist',     hex: '#8097B8' },
+  { id: 'indigo',   name: 'Indigo',   hex: '#777FB5' },
+  { id: 'latte',    name: 'Latte',    hex: '#AB9180' },
+  { id: 'gray',     name: 'Gray',     hex: '#92939F' }
+]);
+
+const PRESET_COLOR_MAP = Object.freeze(
+  Object.fromEntries(PRESET_COLORS.map((c) => [c.id, c.hex]))
+);
+
+const DEFAULT_COLOR = 'lavender';
+
+const HEX_RE = /^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+
+function clamp(v, min, max) {
+  return Math.min(max, Math.max(min, v));
+}
+
+function normalizeHex(input) {
+  if (typeof input !== 'string') return null;
+  const trimmed = input.trim();
+  const m = HEX_RE.exec(trimmed);
+  if (!m) return null;
+  let hex = m[1];
+  if (hex.length === 3) {
+    hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+  }
+  return '#' + hex.toUpperCase();
+}
+
+function resolveColorInput(input) {
+  if (typeof input !== 'string' || !input.trim()) {
+    return { valid: true, preset: DEFAULT_COLOR, hex: PRESET_COLOR_MAP[DEFAULT_COLOR] };
+  }
+  const key = input.trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(PRESET_COLOR_MAP, key)) {
+    return { valid: true, preset: key, hex: PRESET_COLOR_MAP[key] };
+  }
+  const hex = normalizeHex(input);
+  if (hex) {
+    const matched = PRESET_COLORS.find((c) => c.hex === hex);
+    return { valid: true, preset: matched ? matched.id : null, hex };
+  }
+  return { valid: false, preset: DEFAULT_COLOR, hex: PRESET_COLOR_MAP[DEFAULT_COLOR] };
+}
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function rgbToHex({ r, g, b }) {
+  const h = (v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0');
+  return ('#' + h(r) + h(g) + h(b)).toUpperCase();
+}
+
+function rgbToHsl({ r, g, b }) {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const d = max - min;
+  const l = (max + min) / 2;
+  let h = 0;
+  let s = 0;
+  if (d !== 0) {
+    s = d / (1 - Math.abs(2 * l - 1));
+    switch (max) {
+      case rn: h = ((gn - bn) / d) % 6; break;
+      case gn: h = (bn - rn) / d + 2; break;
+      default: h = (rn - gn) / d + 4; break;
+    }
+    h *= 60;
+    if (h < 0) h += 360;
+  }
+  return { h, s, l };
+}
+
+function hslToRgb({ h, s, l }) {
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  let r1 = 0, g1 = 0, b1 = 0;
+  if (h < 60)      { r1 = c; g1 = x; b1 = 0; }
+  else if (h < 120){ r1 = x; g1 = c; b1 = 0; }
+  else if (h < 180){ r1 = 0; g1 = c; b1 = x; }
+  else if (h < 240){ r1 = 0; g1 = x; b1 = c; }
+  else if (h < 300){ r1 = x; g1 = 0; b1 = c; }
+  else             { r1 = c; g1 = 0; b1 = x; }
+  return {
+    r: Math.round((r1 + m) * 255),
+    g: Math.round((g1 + m) * 255),
+    b: Math.round((b1 + m) * 255)
+  };
+}
+
+function relativeLuminance({ r, g, b }) {
+  const lin = (c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function contrastRatio(rgbA, rgbB) {
+  const l1 = relativeLuminance(rgbA);
+  const l2 = relativeLuminance(rgbB);
+  const bright = Math.max(l1, l2);
+  const dark = Math.min(l1, l2);
+  return (bright + 0.05) / (dark + 0.05);
+}
+
+function alphaComposite(fg, bg, alpha) {
+  return {
+    r: fg.r * alpha + bg.r * (1 - alpha),
+    g: fg.g * alpha + bg.g * (1 - alpha),
+    b: fg.b * alpha + bg.b * (1 - alpha)
+  };
+}
+
+/**
+ * 统一配色算法：根据单一主色生成全套协调配色
+ * 对齐 Illustrator 原稿视觉比例（柔白身体、24% 低饱和波浪、深灰紫/同色系高可读文字）
+ */
+function derivePalette(colorInput = DEFAULT_COLOR) {
+  const resolved = resolveColorInput(colorInput);
+  const rawRgb = hexToRgb(resolved.hex);
+  const hsl = rgbToHsl(rawRgb);
+
+  // 1. 主色（右耳、星星、描边）：极浅近白色时适度压暗以确保轮廓可见
+  const accentHsl = hsl.l > 0.85
+    ? { h: hsl.h, s: Math.min(hsl.s, 0.35), l: 0.76 }
+    : hsl;
+  const accentRgb = hsl.l > 0.85 ? hslToRgb(accentHsl) : rawRgb;
+  const accent = rgbToHex(accentRgb);
+
+  // 2. 身体背景色：极柔和的同色系微熏浅白（接近原稿 #F7F4F9），在浅/深背景均具良好对比
+  const bodyHsl = {
+    h: hsl.h,
+    s: hsl.s < 0.05 ? hsl.s : clamp(hsl.s * 0.65, 0.14, 0.32),
+    l: 0.968
+  };
+  const bodyRgb = hslToRgb(bodyHsl);
+  const bodyBg = rgbToHex(bodyRgb);
+
+  // 3. 底部波浪辅助色与透明度：原稿固定 0.24，过暗/过浅自定义色自动微调以防浑浊或隐形
+  const waveHsl = {
+    h: accentHsl.h,
+    s: accentHsl.s,
+    l: accentHsl.l < 0.26 ? 0.38 : accentHsl.l
+  };
+  const waveRgb = accentHsl.l < 0.26 ? hslToRgb(waveHsl) : accentRgb;
+  const wave = rgbToHex(waveRgb);
+  const waveOpacity = accentHsl.l > 0.74
+    ? 0.28
+    : accentHsl.l < 0.26
+      ? 0.20
+      : 0.24;
+
+  // 计算波浪叠加在身体背景上的实际合成底色，用于 WCAG 可读性校验
+  const waveOverBody = alphaComposite(waveRgb, bodyRgb, waveOpacity);
+
+  // 4. 文字色与猫猫表情色（眼睛/嘴巴）：同色系低饱和深墨色，强制满足高可读对比度
+  const textSat = hsl.s < 0.06 ? hsl.s : clamp(hsl.s * 0.58, 0.14, 0.24);
+  let textL = 0.28;
+  let textRgb = hslToRgb({ h: hsl.h, s: textSat, l: textL });
+
+  while (
+    textL > 0.12 &&
+    (contrastRatio(textRgb, bodyRgb) < 7.0 || contrastRatio(textRgb, waveOverBody) < 6.2)
+  ) {
+    textL -= 0.02;
+    textRgb = hslToRgb({ h: hsl.h, s: textSat, l: textL });
+  }
+
+  const faceRgb = hslToRgb({
+    h: hsl.h,
+    s: textSat * 0.9,
+    l: clamp(textL + 0.02, 0.14, 0.31)
+  });
+
+  const text = rgbToHex(textRgb);
+  const face = rgbToHex(faceRgb);
+
+  return {
+    input: resolved.hex,
+    preset: resolved.preset,
+    valid: resolved.valid,
+    accent,
+    bodyBg,
+    wave,
+    waveOpacity,
+    text,
+    face,
+    contrastOnBody: Number(contrastRatio(textRgb, bodyRgb).toFixed(2)),
+    contrastOnWave: Number(contrastRatio(textRgb, waveOverBody).toFixed(2))
+  };
+}
+
+// --- measure.mjs ---
+/**
+ * 精准无依赖文本宽度估算器
+ * ASCII 32..126 宽度表直接采样自 macOS CoreText Helvetica 与 Helvetica-Bold（100pt 基准），
+ * 覆盖拉丁字母、数字、常见符号、全角/CJK 字符及跨平台字体裕量，确保自适应宽度精准不裁切。
+ */
+
+// Helvetica Regular (ASCII 32..126, units per 100em)
+const HELVETICA_REGULAR = [
+  28, 28, 35, 56, 56, 89, 67, 19, 33, 33, 39, 58, 28, 33, 28, 28,
+  56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 28, 28, 58, 58, 58, 56,
+  102, 67, 67, 72, 72, 67, 61, 78, 72, 28, 50, 67, 56, 83, 72, 78,
+  67, 78, 72, 67, 61, 72, 67, 94, 67, 67, 61, 28, 28, 28, 47, 56,
+  33, 56, 56, 50, 56, 56, 28, 56, 56, 22, 22, 50, 22, 83, 56, 56,
+  56, 56, 33, 50, 28, 56, 50, 72, 50, 50, 50, 33, 26, 33, 58
+];
+
+// Helvetica Bold (ASCII 32..126, units per 100em)
+const HELVETICA_BOLD = [
+  28, 33, 47, 56, 56, 89, 72, 24, 33, 33, 39, 58, 28, 33, 28, 28,
+  56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 33, 33, 58, 58, 58, 61,
+  98, 72, 72, 72, 72, 67, 61, 78, 72, 28, 56, 72, 61, 83, 72, 78,
+  67, 78, 72, 67, 61, 72, 67, 94, 67, 67, 61, 33, 28, 33, 58, 56,
+  33, 56, 61, 56, 61, 56, 33, 61, 61, 28, 28, 56, 28, 89, 61, 61,
+  61, 61, 39, 56, 33, 61, 56, 78, 56, 56, 50, 39, 28, 39, 58
+];
+
+// 常见高影响字偶微调（与 Helvetica 光学字距一致）
+const KERN_PAIRS = {
+  AV: -7, VA: -7, AW: -4, WA: -4, AT: -6, TA: -6,
+  LT: -6, LV: -5, LW: -4, LY: -6,
+  To: -5, Tr: -4, Te: -4, Ta: -5, Ty: -5,
+  Yo: -5, Ya: -5, Ye: -5,
+  We: -3, Wo: -3, Wa: -4,
+  FA: -5, PA: -5,
+  '1.': -2, '.1': -2
+};
+
+function isWideCodePoint(cp) {
+  return (
+    (cp >= 0x1100 && cp <= 0x115F) ||
+    (cp >= 0x2E80 && cp <= 0x303E) ||
+    (cp >= 0x3040 && cp <= 0xA4CF) ||
+    (cp >= 0xAC00 && cp <= 0xD7A3) ||
+    (cp >= 0xF900 && cp <= 0xFAFF) ||
+    (cp >= 0xFE10 && cp <= 0xFE6F) ||
+    (cp >= 0xFF00 && cp <= 0xFF60) ||
+    (cp >= 0xFFE0 && cp <= 0xFFE6) ||
+    (cp >= 0x1F300 && cp <= 0x1FAFF) ||
+    (cp >= 0x20000 && cp <= 0x2FA1F)
+  );
+}
+
+/**
+ * 估算给定字符串在指定字号与字重下的水平像素宽度（单位：SVG viewBox 单位）
+ * @param {string} text
+ * @param {number} fontSize
+ * @param {'regular' | 'bold'} weight
+ */
+function measureTextWidth(text, fontSize, weight = 'regular') {
+  if (!text) return 0;
+  const table = weight === 'bold' ? HELVETICA_BOLD : HELVETICA_REGULAR;
+  const chars = Array.from(text);
+  let totalUnits = 0;
+
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    const cp = ch.codePointAt(0);
+
+    if (cp >= 32 && cp <= 126) {
+      totalUnits += table[cp - 32];
+    } else if (isWideCodePoint(cp)) {
+      // 全角汉字 / 日韩假名 / 表情符号（约 1.02em，为不同系统 CJK 字体留出微小裕量）
+      totalUnits += 102;
+    } else if (cp === 0x200B || cp === 0xFE0F || cp === 0x200D) {
+      // 零宽连接/变体选择符
+      totalUnits += 0;
+    } else if (cp >= 0x00A0 && cp <= 0x024F) {
+      // Latin-1 / Latin Extended（如 é, ü, ñ, ©, ·）
+      totalUnits += weight === 'bold' ? 60 : 56;
+    } else {
+      // 其他符号保守按 0.66em 估算
+      totalUnits += 66;
+    }
+
+    if (i > 0) {
+      const pair = chars[i - 1] + ch;
+      if (Object.prototype.hasOwnProperty.call(KERN_PAIRS, pair)) {
+        totalUnits += KERN_PAIRS[pair];
+      }
+    }
+  }
+
+  // 跨平台微裕量（2%）：照顾 Windows Arial / Linux Liberation Sans 的轻微字宽差异
+  return (totalUnits / 100) * fontSize * 1.02;
+}
+
+// --- badge.mjs ---
+/**
+ * 奇思妙想实验室 · 猫猫徽章 SVG 核心生成器
+ * 所有几何路径严格提取自 Illustrator 原稿（小t徽章.ai），
+ * 零外部字体/图片/客户端脚本依赖，使用 SVG clipPath 裁剪连续波浪路径。
+ */
+
+
+
+const VIEWBOX_HEIGHT = 151.614;
+const DEFAULT_RENDER_HEIGHT = 48; // scale=1 时的默认显示高度（px），适配 GitHub README
+
+const MAX_LABEL_LENGTH = 48;
+const MAX_VALUE_LENGTH = 80;
+const MIN_SCALE = 0.25;
+const MAX_SCALE = 4;
+
+// 来自 小t徽章.ai 原稿的固定几何常量
+const RIGHT_EAR_BASE_X = 187.099;
+const RIGHT_CAP_WIDTH = 62.148;       // 右侧圆润封口从顶部终点到最右轮廓点的水平增量
+const HALF_STROKE = 0.75;             // stroke-width="1.5" 的半描边宽度
+const MIN_TOP_STRETCH = 138.238;      // 原稿最短徽章（MIT）的顶部平直段长度，对应总宽 388.24
+
+// 原稿文字参数与安全留白
+const LABEL_FONT_SIZE = 31.15;
+const VALUE_FONT_SIZE = 66.59;
+const LABEL_Y = 77.1;                 // 与猫猫眼睛中心 cy=77.101 对齐（原稿视觉基线）
+const VALUE_Y = 134.8;                // 原稿大号主文字基线
+const SINGLE_LABEL_Y = 104;           // 仅填 label 时的居中基线（右胶囊垂直中线 y≈94.6）
+const SINGLE_VALUE_Y = 115;           // 仅填 value 时的居中基线（右胶囊垂直中线 y≈94.6）
+
+const LABEL_MIN_LEFT = 194;           // 避开右侧紫色耳朵内缘（x<=187）
+const VALUE_MIN_LEFT = 168;           // 避开星星右尖（x=134.69）并保留原稿留白（React 19 实测 x=166.5）
+const LABEL_RIGHT_PAD = 54;           // label 靠顶部圆角内收处的右侧安全留白
+const VALUE_RIGHT_PAD = 46;           // value 靠中下部圆弧的右侧安全留白（原稿 React 19 / JSON 实测 44-47）
+
+// 跨平台系统无衬线字体栈（优先匹配原稿 Helvetica，兼顾 Windows Arial 与中日韩系统黑体）
+const FONT_FAMILY = "Helvetica, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif";
+
+// 原稿固定装饰元素路径（严禁缩放变形）
+const RIGHT_EAR_PATH = 'M134.688,36.337L157.982,3.338q7.764-7.764,13.588,7.765l15.529,27.176-13.588,21.352L134.688,36.337Z';
+const STAR_PATH = 'M121.1,84.866l3.882,9.705,9.706,3.883-9.706,3.882-3.882,9.706-3.882-9.706-9.706-3.882,9.706-3.883L121.1,84.866Z';
+const MOUTH_PATH = 'M62.866,92.63q9.706,7.765,19.412,0';
+
+function round3(n) {
+  return Number(n.toFixed(3));
+}
+
+function round1(n) {
+  return Number(n.toFixed(1));
+}
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeText(raw, maxLen) {
+  if (raw === null || raw === undefined) return '';
+  // 移除不可见控制字符并规范空白
+  const cleaned = String(raw)
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim();
+  const chars = Array.from(cleaned);
+  return chars.length > maxLen ? chars.slice(0, maxLen).join('') : cleaned;
+}
+
+function normalizeScale(input) {
+  if (input === undefined || input === null || input === '') return 1;
+  const num = Number(input);
+  if (!Number.isFinite(num) || num <= 0) return 1;
+  return Math.min(MAX_SCALE, Math.max(MIN_SCALE, num));
+}
+
+/**
+ * 校验并规范化生成参数
+ */
+function validateParams(params = {}) {
+  const errors = [];
+  const rawLabel = params.label ?? '';
+  const rawValue = params.value ?? '';
+
+  const label = sanitizeText(rawLabel, MAX_LABEL_LENGTH);
+  const value = sanitizeText(rawValue, MAX_VALUE_LENGTH);
+
+  if (Array.from(String(rawLabel).trim()).length > MAX_LABEL_LENGTH) {
+    errors.push(`label 超过最大长度 ${MAX_LABEL_LENGTH}，已自动截断`);
+  }
+  if (Array.from(String(rawValue).trim()).length > MAX_VALUE_LENGTH) {
+    errors.push(`value 超过最大长度 ${MAX_VALUE_LENGTH}，已自动截断`);
+  }
+
+  const palette = derivePalette(params.color ?? DEFAULT_COLOR);
+  if (params.color && !palette.valid) {
+    errors.push(`无效的颜色值 "${String(params.color).slice(0, 24)}"，已回退默认配色 ${DEFAULT_COLOR}`);
+  }
+
+  const rawScale = params.scale;
+  const scale = normalizeScale(rawScale);
+  if (rawScale !== undefined && rawScale !== null && rawScale !== '') {
+    const n = Number(rawScale);
+    if (!Number.isFinite(n) || n < MIN_SCALE || n > MAX_SCALE) {
+      errors.push(`scale 超出允许范围 [${MIN_SCALE}, ${MAX_SCALE}]，已规范为 ${scale}`);
+    }
+  }
+
+  // 若两者皆空，回退到默认演示文案避免生成空白徽章
+  const finalLabel = (!label && !value) ? 'BADGE' : label;
+  const finalValue = (!label && !value) ? 'Cat' : value;
+
+  return {
+    label: finalLabel,
+    value: finalValue,
+    palette,
+    scale,
+    warnings: errors
+  };
+}
+
+/**
+ * 构造外轮廓路径：猫猫头部、双耳与右侧圆润封口保持严格固定比例，仅延展顶部与底部平直段
+ */
+function buildBodyPath(topStretch) {
+  const s = round3(topStretch);
+  return (
+    'M.75,86.807' +
+    'q0-31.058,19.411-44.646' +
+    'L33.749,7.22' +
+    'q3.882-9.705,13.588,1.942' +
+    'l27.176,29.117' +
+    'q31.058-7.765,60.175-1.942' +
+    'L157.982,3.338' +
+    'q7.764-7.764,13.588,7.765' +
+    'l15.529,27.176' +
+    `h${s}` +
+    'q58.234,0,62.116,50.469' +
+    'q1.941,54.352-54.352,62.116' +
+    'H64.807' +
+    'Q.75,150.864,.75,86.807Z'
+  );
+}
+
+/**
+ * 构造足够长的连续底部波浪路径（不拉伸，配合 clipPath 裁剪）：
+ * 前 488 单位完全复刻 Illustrator 原稿在猫脸与主文字区的起伏形态，
+ * 超宽徽章按固定波长（每半波 320 单位）C1 连续延展柔和起伏。
+ */
+function buildWavePath(viewBoxWidth) {
+  const targetX = Math.ceil(viewBoxWidth) + 24;
+  const parts = [
+    // 向左略微延展至 x=-8，确保 clipPath 裁剪左下圆弧时无缝贴合
+    'M-8,100.3',
+    'L4.632,108.159',
+    // 原稿猫猫下巴处的柔滑下沉谷段
+    'q62.116,38.823,155.291,19.412',
+    // 原稿文字区首段自然微拱（到达 x=488.24, y=110.1）
+    'c82.823,-20.706,232.552,-26.53,328.317,-17.471'
+  ];
+
+  let curX = 488.24;
+  let isTrough = true;
+  const halfWave = 320;
+
+  while (curX < targetX) {
+    const nextX = round3(curX + halfWave);
+    const ctrlX = round3(curX + 224);
+    if (isTrough) {
+      parts.push(`S${ctrlX},123.5,${nextX},114`);
+    } else {
+      parts.push(`S${ctrlX},101,${nextX},110.1`);
+    }
+    curX = nextX;
+    isTrough = !isTrough;
+  }
+
+  parts.push(`V162H-8Z`);
+  return parts.join('');
+}
+
+/**
+ * 生成短确定性 clipPath ID，避免多枚内联 SVG 同页渲染时 ID 冲突
+ */
+function makeClipId(seed) {
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return 'cb-' + (hash >>> 0).toString(36).slice(0, 6);
+}
+
+/**
+ * 计算徽章动态布局参数
+ */
+function computeLayout(label, value) {
+  const labelW = measureTextWidth(label, LABEL_FONT_SIZE, 'regular');
+  const valueW = measureTextWidth(value, VALUE_FONT_SIZE, 'bold');
+
+  const minTotalWidth = RIGHT_EAR_BASE_X + MIN_TOP_STRETCH + RIGHT_CAP_WIDTH + HALF_STROKE;
+
+  // 确保 label 避开右侧耳朵，value 避开星星装饰
+  const minCenterForLabel = label ? LABEL_MIN_LEFT + labelW / 2 : 0;
+  const minCenterForValue = value ? VALUE_MIN_LEFT + valueW / 2 : 0;
+
+  // 最短徽章下的默认视觉中心（对齐原稿 MIT 约 x=270）
+  const defaultCenter = (LABEL_MIN_LEFT + (minTotalWidth - VALUE_RIGHT_PAD)) / 2;
+  const textCenterX = Math.max(defaultCenter, minCenterForLabel, minCenterForValue);
+
+  const neededWidthForLabel = label ? textCenterX + labelW / 2 + LABEL_RIGHT_PAD : 0;
+  const neededWidthForValue = value ? textCenterX + valueW / 2 + VALUE_RIGHT_PAD : 0;
+
+  const viewBoxWidth = Math.max(minTotalWidth, neededWidthForLabel, neededWidthForValue);
+  const topStretch = viewBoxWidth - RIGHT_EAR_BASE_X - RIGHT_CAP_WIDTH - HALF_STROKE;
+
+  // 若实际总宽达到最小宽度（短文本），在可用视觉区间内微调水平居中
+  const finalCenterX = viewBoxWidth === minTotalWidth
+    ? Math.max(minCenterForLabel, minCenterForValue, defaultCenter)
+    : textCenterX;
+
+  return {
+    viewBoxWidth: round3(viewBoxWidth),
+    viewBoxHeight: VIEWBOX_HEIGHT,
+    topStretch: round3(topStretch),
+    textCenterX: round3(finalCenterX),
+    labelWidth: round3(labelW),
+    valueWidth: round3(valueW)
+  };
+}
+
+/**
+ * 生成纯 SVG 字符串（含元数据返回版本 generateBadgeWithMeta）
+ */
+function generateBadgeWithMeta(params = {}) {
+  const { label, value, palette, scale, warnings } = validateParams(params);
+  const layout = computeLayout(label, value);
+
+  const renderHeight = round1(DEFAULT_RENDER_HEIGHT * scale);
+  const renderWidth = round1((layout.viewBoxWidth / VIEWBOX_HEIGHT) * DEFAULT_RENDER_HEIGHT * scale);
+
+  const bodyPath = buildBodyPath(layout.topStretch);
+  const wavePath = buildWavePath(layout.viewBoxWidth);
+  const clipId = makeClipId(`${label}|${value}|${palette.accent}|${layout.viewBoxWidth}`);
+
+  const ariaLabel = escapeXml(label && value ? `${label}: ${value}` : (label || value));
+  const escapedLabel = escapeXml(label);
+  const escapedValue = escapeXml(value);
+
+  const textElements = [];
+  if (label && value) {
+    textElements.push(
+      `  <text x="${layout.textCenterX}" y="${LABEL_Y}" text-anchor="middle" fill="${palette.text}" font-family="${FONT_FAMILY}" font-size="${LABEL_FONT_SIZE}" font-weight="400">${escapedLabel}</text>`,
+      `  <text x="${layout.textCenterX}" y="${VALUE_Y}" text-anchor="middle" fill="${palette.text}" font-family="${FONT_FAMILY}" font-size="${VALUE_FONT_SIZE}" font-weight="700">${escapedValue}</text>`
+    );
+  } else if (label) {
+    textElements.push(
+      `  <text x="${layout.textCenterX}" y="${SINGLE_LABEL_Y}" text-anchor="middle" fill="${palette.text}" font-family="${FONT_FAMILY}" font-size="${LABEL_FONT_SIZE}" font-weight="400">${escapedLabel}</text>`
+    );
+  } else if (value) {
+    textElements.push(
+      `  <text x="${layout.textCenterX}" y="${SINGLE_VALUE_Y}" text-anchor="middle" fill="${palette.text}" font-family="${FONT_FAMILY}" font-size="${VALUE_FONT_SIZE}" font-weight="700">${escapedValue}</text>`
+    );
+  }
+
+  const svg = [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${renderWidth}" height="${renderHeight}" viewBox="0 0 ${layout.viewBoxWidth} ${layout.viewBoxHeight}" role="img" aria-label="${ariaLabel}">`,
+    `  <title>${ariaLabel}</title>`,
+    `  <defs>`,
+    `    <clipPath id="${clipId}">`,
+    `      <path d="${bodyPath}"/>`,
+    `    </clipPath>`,
+    `  </defs>`,
+    `  <path d="${bodyPath}" fill="${palette.bodyBg}"/>`,
+    `  <path d="${wavePath}" fill="${palette.wave}" fill-opacity="${palette.waveOpacity}" clip-path="url(#${clipId})"/>`,
+    `  <path d="${bodyPath}" fill="none" stroke="${palette.accent}" stroke-width="1.5"/>`,
+    `  <path d="${RIGHT_EAR_PATH}" fill="${palette.accent}"/>`,
+    `  <ellipse cx="51.219" cy="77.101" rx="5.435" ry="8.347" fill="${palette.face}"/>`,
+    `  <ellipse cx="93.924" cy="77.101" rx="5.435" ry="8.347" fill="${palette.face}"/>`,
+    `  <path d="${MOUTH_PATH}" fill="none" stroke="${palette.face}" stroke-linecap="round" stroke-width="1.6"/>`,
+    `  <path d="${STAR_PATH}" fill="${palette.accent}"/>`,
+    ...textElements,
+    `</svg>`
+  ].join('\n');
+
+  return {
+    svg,
+    meta: {
+      label,
+      value,
+      scale,
+      renderWidth,
+      renderHeight,
+      viewBoxWidth: layout.viewBoxWidth,
+      viewBoxHeight: layout.viewBoxHeight,
+      palette,
+      warnings
+    }
+  };
+}
+
+function generateBadgeSvg(params = {}) {
+  return generateBadgeWithMeta(params).svg;
+}
+
+// --- presets.mjs ---
+/**
+ * 奇思妙想实验室 · 预设静态徽章清单
+ * 覆盖 LICENSE / STATUS / LANGUAGE / FRAMEWORK / PLATFORM / VERSION 六大常用类别
+ */
+
+const PRESET_BADGES = Object.freeze([
+  // LICENSE
+  { slug: 'mit',        category: 'LICENSE',   label: 'LICENSE',   value: 'MIT',        color: 'lavender' },
+  { slug: 'apache-2.0', category: 'LICENSE',   label: 'LICENSE',   value: 'Apache 2.0', color: 'lilac' },
+  { slug: 'gpl-3.0',    category: 'LICENSE',   label: 'LICENSE',   value: 'GPL 3.0',    color: 'indigo' },
+  { slug: 'bsd',        category: 'LICENSE',   label: 'LICENSE',   value: 'BSD',        color: 'mist' },
+  { slug: 'agpl',       category: 'LICENSE',   label: 'LICENSE',   value: 'AGPL',       color: 'berry' },
+
+  // STATUS
+  { slug: 'stable',     category: 'STATUS',    label: 'STATUS',    value: 'Stable',     color: 'mint' },
+  { slug: 'beta',       category: 'STATUS',    label: 'STATUS',    value: 'Beta',       color: 'amber' },
+  { slug: 'alpha',      category: 'STATUS',    label: 'STATUS',    value: 'Alpha',      color: 'coral' },
+  { slug: 'preview',    category: 'STATUS',    label: 'STATUS',    value: 'Preview',    color: 'lilac' },
+  { slug: 'archived',   category: 'STATUS',    label: 'STATUS',    value: 'Archived',   color: 'gray' },
+  { slug: 'wip',        category: 'STATUS',    label: 'STATUS',    value: 'WIP',        color: 'peach' },
+
+  // LANGUAGE
+  { slug: 'javascript', category: 'LANGUAGE',  label: 'LANGUAGE',  value: 'JavaScript', color: 'cream' },
+  { slug: 'typescript', category: 'LANGUAGE',  label: 'LANGUAGE',  value: 'TypeScript', color: 'sky' },
+  { slug: 'python',     category: 'LANGUAGE',  label: 'LANGUAGE',  value: 'Python',     color: 'teal' },
+  { slug: 'swift',      category: 'LANGUAGE',  label: 'LANGUAGE',  value: 'Swift',      color: 'peach' },
+  { slug: 'c',          category: 'LANGUAGE',  label: 'LANGUAGE',  value: 'C',          color: 'mist' },
+  { slug: 'cpp',        category: 'LANGUAGE',  label: 'LANGUAGE',  value: 'C++',        color: 'indigo' },
+  { slug: 'rust',       category: 'LANGUAGE',  label: 'LANGUAGE',  value: 'Rust',       color: 'latte' },
+  { slug: 'go',         category: 'LANGUAGE',  label: 'LANGUAGE',  value: 'Go',         color: 'teal' },
+
+  // FRAMEWORK
+  { slug: 'react',      category: 'FRAMEWORK', label: 'FRAMEWORK', value: 'React',      color: 'sky' },
+  { slug: 'vue',        category: 'FRAMEWORK', label: 'FRAMEWORK', value: 'Vue',        color: 'mint' },
+  { slug: 'swiftui',    category: 'FRAMEWORK', label: 'FRAMEWORK', value: 'SwiftUI',    color: 'indigo' },
+  { slug: 'nextjs',     category: 'FRAMEWORK', label: 'FRAMEWORK', value: 'Next.js',    color: 'gray' },
+
+  // PLATFORM
+  { slug: 'macos',      category: 'PLATFORM',  label: 'PLATFORM',  value: 'macOS',      color: 'gray' },
+  { slug: 'windows',    category: 'PLATFORM',  label: 'PLATFORM',  value: 'Windows',    color: 'sky' },
+  { slug: 'linux',      category: 'PLATFORM',  label: 'PLATFORM',  value: 'Linux',      color: 'olive' },
+  { slug: 'android',    category: 'PLATFORM',  label: 'PLATFORM',  value: 'Android',    color: 'forest' },
+  { slug: 'ios',        category: 'PLATFORM',  label: 'PLATFORM',  value: 'iOS',        color: 'mist' },
+
+  // VERSION（静态示例，同时支持任意自定义版本号参数生成）
+  { slug: 'version-1.0.0', category: 'VERSION', label: 'VERSION',  value: 'v1.0.0',     color: 'lavender' }
+]);
+
+global.CatBadges = {
+
+  PRESET_COLORS,
+
+  PRESET_COLOR_MAP,
+
+  DEFAULT_COLOR,
+
+  PRESET_BADGES,
+
+  derivePalette,
+
+  resolveColorInput,
+
+  normalizeHex,
+
+  generateBadgeSvg,
+
+  generateBadgeWithMeta,
+
+  validateParams
+
+};
+
+})(window);
+  </script>
+
+  <script>
+    (function () {
+      const { PRESET_COLORS, PRESET_BADGES, generateBadgeWithMeta, resolveColorInput } = window.CatBadges;
+      const BASE_URL = 'https://assets.shalr.asia/badges';
+
+      const state = {
+        label: 'FRAMEWORK',
+        value: 'React 19',
+        color: 'sky',
+        scale: 1,
+        bg: 'bg-light',
+        codeMode: 'dynamic',
+        category: 'ALL',
+        lastSvg: '',
+        lastMeta: null
+      };
+
+      const el = {
+        headerBadge: document.getElementById('headerBadge'),
+        labelInput: document.getElementById('labelInput'),
+        valueInput: document.getElementById('valueInput'),
+        labelCount: document.getElementById('labelCount'),
+        valueCount: document.getElementById('valueCount'),
+        scaleRange: document.getElementById('scaleRange'),
+        scaleInput: document.getElementById('scaleInput'),
+        scaleLabel: document.getElementById('scaleLabel'),
+        colorPicker: document.getElementById('colorPicker'),
+        hexInput: document.getElementById('hexInput'),
+        colorStatus: document.getElementById('colorStatus'),
+        swatchGrid: document.getElementById('swatchGrid'),
+        stage: document.getElementById('stage'),
+        previewMount: document.getElementById('previewMount'),
+        metaStrip: document.getElementById('metaStrip'),
+        warningBox: document.getElementById('warningBox'),
+        codeBox: document.getElementById('codeBox'),
+        staticTabBtn: document.getElementById('staticTabBtn'),
+        copyCodeBtn: document.getElementById('copyCodeBtn'),
+        copySvgBtn: document.getElementById('copySvgBtn'),
+        downloadSvgBtn: document.getElementById('downloadSvgBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        readmeBox: document.getElementById('readmeBox'),
+        readmeRow: document.getElementById('readmeRow'),
+        categoryTabs: document.getElementById('categoryTabs'),
+        galleryGrid: document.getElementById('galleryGrid'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2000);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`已复制${label}`);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`已复制${label}`);
+        }
+      }
+
+      function findMatchingPreset() {
+        return PRESET_BADGES.find(
+          (p) =>
+            p.label === state.label &&
+            p.value === state.value &&
+            p.color === (state.lastMeta?.palette?.preset || '') &&
+            Number(state.scale) === 1
+        );
+      }
+
+      function buildSnippet() {
+        const alt = (state.value || state.label || 'badge').replace(/[\[\]]/g, '');
+        const matched = findMatchingPreset();
+        const colorParam = state.lastMeta.palette.preset || state.lastMeta.palette.input.replace('#', '');
+        const qs = new URLSearchParams();
+        if (state.label) qs.set('label', state.label);
+        if (state.value) qs.set('value', state.value);
+        qs.set('color', colorParam);
+        if (Number(state.scale) !== 1) qs.set('scale', String(state.scale));
+
+        const dynamicUrl = `${BASE_URL}/badge.svg?${qs.toString().replace(/\+/g, '%20')}`;
+        const staticSlug = matched ? matched.slug : slugify(state.value || state.label || 'badge');
+        const staticUrl = `${BASE_URL}/${staticSlug}.svg`;
+
+        if (state.codeMode === 'static') {
+          return `![${alt}](${staticUrl})`;
+        }
+        if (state.codeMode === 'html') {
+          const url = matched ? staticUrl : dynamicUrl;
+          return `<img src="${url}" alt="${alt}" height="${state.lastMeta.renderHeight}">`;
+        }
+        return `![${alt}](${dynamicUrl})`;
+      }
+
+      function slugify(str) {
+        return String(str)
+          .toLowerCase()
+          .replace(/\+\+/g, 'pp')
+          .replace(/[^a-z0-9.\u4e00-\u9fa5]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'cat-badge';
+      }
+
+      function renderSwatches() {
+        el.swatchGrid.innerHTML = '';
+        for (const c of PRESET_COLORS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch';
+          btn.dataset.colorId = c.id;
+          btn.title = `${c.name} (${c.hex})`;
+          btn.innerHTML = `<span class="swatch-dot" style="background:${c.hex}"></span><span class="swatch-name">${c.name}</span>`;
+          btn.addEventListener('click', () => {
+            state.color = c.id;
+            el.hexInput.value = c.hex;
+            el.colorPicker.value = c.hex;
+            render();
+          });
+          el.swatchGrid.appendChild(btn);
+        }
+      }
+
+      function renderGallery() {
+        const categories = ['ALL', 'LICENSE', 'STATUS', 'LANGUAGE', 'FRAMEWORK', 'PLATFORM', 'VERSION'];
+        el.categoryTabs.innerHTML = '';
+        for (const cat of categories) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-btn' + (state.category === cat ? ' active' : '');
+          btn.textContent = cat === 'ALL' ? `全部 (${PRESET_BADGES.length})` : cat;
+          btn.addEventListener('click', () => {
+            state.category = cat;
+            renderGallery();
+          });
+          el.categoryTabs.appendChild(btn);
+        }
+
+        const list = state.category === 'ALL'
+          ? PRESET_BADGES
+          : PRESET_BADGES.filter((b) => b.category === state.category);
+
+        el.galleryGrid.innerHTML = '';
+        for (const item of list) {
+          const { svg } = generateBadgeWithMeta({
+            label: item.label,
+            value: item.value,
+            color: item.color,
+            scale: 0.9
+          });
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'preset-item';
+          card.title = `点击载入：${item.label} / ${item.value} (${item.color})`;
+          card.innerHTML = `${svg}<span class="preset-slug">${item.slug}.svg</span>`;
+          card.addEventListener('click', () => {
+            state.label = item.label;
+            state.value = item.value;
+            state.color = item.color;
+            state.scale = 1;
+            const resolved = resolveColorInput(item.color);
+            el.labelInput.value = item.label;
+            el.valueInput.value = item.value;
+            el.scaleRange.value = '1';
+            el.scaleInput.value = '1';
+            el.hexInput.value = resolved.hex;
+            el.colorPicker.value = resolved.hex;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`已载入预设：${item.value}`);
+          });
+          el.galleryGrid.appendChild(card);
+        }
+      }
+
+      function render() {
+        const res = generateBadgeWithMeta({
+          label: state.label,
+          value: state.value,
+          color: state.color,
+          scale: state.scale
+        });
+        state.lastSvg = res.svg;
+        state.lastMeta = res.meta;
+
+        const { palette } = res.meta;
+
+        // 实时挂载 SVG
+        el.previewMount.innerHTML = res.svg;
+
+        // 字符计数与缩放显示
+        el.labelCount.textContent = `${Array.from(state.label).length} / 48`;
+        el.valueCount.textContent = `${Array.from(state.value).length} / 80`;
+        el.scaleLabel.textContent = `${Number(res.meta.scale).toFixed(2).replace(/\.?0+$/, '')}×`;
+
+        // 颜色状态与高亮
+        if (palette.preset) {
+          const presetObj = PRESET_COLORS.find((c) => c.id === palette.preset);
+          el.colorStatus.textContent = `预设：${presetObj ? presetObj.name : palette.preset}`;
+        } else if (palette.valid) {
+          el.colorStatus.textContent = `自定义 HEX：${palette.input}`;
+        } else {
+          el.colorStatus.textContent = '无效色值，已回退 Lavender';
+        }
+
+        document.querySelectorAll('.swatch').forEach((node) => {
+          node.classList.toggle('active', node.dataset.colorId === palette.preset);
+        });
+
+        // 元数据条
+        const bytes = new TextEncoder().encode(res.svg).length;
+        el.metaStrip.innerHTML = [
+          `<span class="pill">尺寸 ${res.meta.renderWidth}×${res.meta.renderHeight}px</span>`,
+          `<span class="pill">体积 ${(bytes / 1024).toFixed(2)} KB</span>`,
+          `<span class="pill"><span class="pill-dot" style="background:${palette.accent}"></span>主色 ${palette.accent}</span>`,
+          `<span class="pill"><span class="pill-dot" style="background:${palette.bodyBg}"></span>底色 ${palette.bodyBg}</span>`,
+          `<span class="pill"><span class="pill-dot" style="background:${palette.text}"></span>文字 ${palette.text} (${palette.contrastOnWave}:1)</span>`
+        ].join('');
+
+        // 警告提示
+        if (res.meta.warnings.length > 0) {
+          el.warningBox.style.display = 'block';
+          el.warningBox.textContent = res.meta.warnings.join('；');
+        } else {
+          el.warningBox.style.display = 'none';
+        }
+
+        // 静态 Tab 标签提示
+        const matched = findMatchingPreset();
+        el.staticTabBtn.textContent = matched
+          ? `静态 Markdown（命中 ${matched.slug}.svg）`
+          : '静态 Markdown 模板';
+
+        // 代码框
+        el.codeBox.textContent = buildSnippet();
+
+        // README 多徽章并排模拟
+        const sampleRow = [
+          generateBadgeWithMeta({ label: 'LICENSE', value: 'MIT', color: 'lavender', scale: 0.85 }).svg,
+          generateBadgeWithMeta({ label: 'STATUS', value: 'Stable', color: 'mint', scale: 0.85 }).svg,
+          generateBadgeWithMeta({ label: state.label, value: state.value, color: state.color, scale: 0.85 }).svg,
+          generateBadgeWithMeta({ label: 'VERSION', value: 'v1.0.0', color: 'peach', scale: 0.85 }).svg
+        ];
+        el.readmeRow.innerHTML = sampleRow.join('');
+      }
+
+      // Bindings
+      el.labelInput.addEventListener('input', (e) => {
+        state.label = e.target.value;
+        render();
+      });
+
+      el.valueInput.addEventListener('input', (e) => {
+        state.value = e.target.value;
+        render();
+      });
+
+      el.scaleRange.addEventListener('input', (e) => {
+        state.scale = Number(e.target.value);
+        el.scaleInput.value = String(state.scale);
+        render();
+      });
+
+      el.scaleInput.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        if (Number.isFinite(val)) {
+          state.scale = val;
+          if (val >= 0.5 && val <= 2.5) el.scaleRange.value = String(val);
+          render();
+        }
+      });
+
+      el.colorPicker.addEventListener('input', (e) => {
+        const hex = e.target.value.toUpperCase();
+        state.color = hex;
+        el.hexInput.value = hex;
+        render();
+      });
+
+      el.hexInput.addEventListener('input', (e) => {
+        const raw = e.target.value.trim();
+        state.color = raw;
+        const resolved = resolveColorInput(raw);
+        if (resolved.valid) {
+          el.colorPicker.value = resolved.hex;
+        }
+        render();
+      });
+
+      document.querySelectorAll('.bg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.bg = btn.dataset.bg;
+          document.querySelectorAll('.bg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          el.stage.className = 'stage ' + state.bg;
+          el.readmeBox.className = 'readme-box ' + state.bg;
+          el.galleryGrid.className = 'gallery-grid ' + state.bg;
+        });
+      });
+
+      document.querySelectorAll('.code-tabs .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.codeMode = btn.dataset.mode;
+          document.querySelectorAll('.code-tabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          el.codeBox.textContent = buildSnippet();
+        });
+      });
+
+      el.copyCodeBtn.addEventListener('click', () => copyText(el.codeBox.textContent, '引用代码'));
+      el.copySvgBtn.addEventListener('click', () => copyText(state.lastSvg, ' SVG 源码'));
+
+      el.downloadSvgBtn.addEventListener('click', () => {
+        const filename = slugify(state.value || state.label || 'cat-badge') + '.svg';
+        const blob = new Blob([state.lastSvg + '\n'], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`已导出 ${filename}`);
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        state.label = 'FRAMEWORK';
+        state.value = 'React 19';
+        state.color = 'sky';
+        state.scale = 1;
+        el.labelInput.value = state.label;
+        el.valueInput.value = state.value;
+        el.scaleRange.value = '1';
+        el.scaleInput.value = '1';
+        el.hexInput.value = '#649FBC';
+        el.colorPicker.value = '#649FBC';
+        render();
+        showToast('已重置默认示例');
+      });
+
+      // Init
+      el.headerBadge.innerHTML = generateBadgeWithMeta({
+        label: 'SHALR LAB',
+        value: 'Cat Badges',
+        color: 'lavender',
+        scale: 0.85
+      }).svg;
+
+      renderSwatches();
+      renderGallery();
+      render();
+    })();
+  </script>
+</body>
+</html>
